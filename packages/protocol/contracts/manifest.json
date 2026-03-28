@@ -1,0 +1,30 @@
+{
+  "name": "@jarvis/protocol",
+  "version": "0.1.0",
+  "contracts": [
+    {
+      "id": "ui.session_console.v1",
+      "path": "contracts/ui.session_console.v1.json"
+    },
+    {
+      "id": "ui.pending_approvals.v1",
+      "path": "contracts/ui.pending_approvals.v1.json"
+    },
+    {
+      "id": "ui.approval_decision.v1",
+      "path": "contracts/ui.approval_decision.v1.json"
+    },
+    {
+      "id": "ui.devices_status.v1",
+      "path": "contracts/ui.devices_status.v1.json"
+    },
+    {
+      "id": "ui.memory_graph.v1",
+      "path": "contracts/ui.memory_graph.v1.json"
+    },
+    {
+      "id": "device_fabric.job_submit.v1",
+      "path": "contracts/device_fabric.job_submit.v1.json"
+    }
+  ]
+}

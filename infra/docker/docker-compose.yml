@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: jarvis-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-jarvis}
+      POSTGRES_USER: ${POSTGRES_USER:-jarvis}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jarvis}
+    ports:
+      - "${POSTGRES_PORT:-5532}:5432"
+    volumes:
+      - jarvis_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-jarvis} -d ${POSTGRES_DB:-jarvis}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.16.0
+    container_name: jarvis-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - jarvis_qdrant_data:/qdrant/storage
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "if command -v wget >/dev/null 2>&1; then wget -q -O - http://localhost:6333/readyz >/dev/null; elif command -v curl >/dev/null 2>&1; then curl -fsS http://localhost:6333/readyz >/dev/null; elif command -v qdrant >/dev/null 2>&1; then qdrant --version >/dev/null 2>&1; else exit 1; fi"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  jarvis_postgres_data:
+  jarvis_qdrant_data:

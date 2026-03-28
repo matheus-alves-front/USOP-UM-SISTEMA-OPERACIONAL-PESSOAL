@@ -1,0 +1,50 @@
+{
+  "records": [
+    {
+      "layer": "identity",
+      "type": "profile",
+      "content": {
+        "name": "Matheus",
+        "locale": "pt-BR"
+      },
+      "source": "system",
+      "confidence": 1.0,
+      "tags": ["bootstrap", "phase0"],
+      "version": 1,
+      "status": "active"
+    },
+    {
+      "layer": "tool_map",
+      "type": "tool",
+      "content": {
+        "tool_name": "desktop.browser.open_url",
+        "category": "browser",
+        "risk_level": "low",
+        "required_gate": "none",
+        "executor_scope": "desktop",
+        "status": "pending_validation"
+      },
+      "source": "system",
+      "confidence": 0.9,
+      "tags": ["bootstrap", "phase0"],
+      "version": 1,
+      "status": "pending_validation"
+    },
+    {
+      "layer": "capabilities",
+      "type": "capability",
+      "content": {
+        "capability_id": "desktop.browser.open_url",
+        "required_tools": ["desktop.browser.open_url"],
+        "executor_scope": "desktop",
+        "risk": "low",
+        "gate": "none"
+      },
+      "source": "system",
+      "confidence": 0.9,
+      "tags": ["bootstrap", "phase0"],
+      "version": 1,
+      "status": "pending_validation"
+    }
+  ]
+}

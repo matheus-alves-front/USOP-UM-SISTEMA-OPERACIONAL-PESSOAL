@@ -1,0 +1,268 @@
+:root {
+  --bg: #edf2f7;
+  --surface: #ffffff;
+  --text: #0f1720;
+  --muted: #4b5a6a;
+  --accent: #0b766f;
+  --border: #d7e0e8;
+  --danger: #b42318;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top right, #d6f4ec, var(--bg) 42%);
+  color: var(--text);
+  font: 14px/1.4 "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 8px 0;
+}
+
+h1 {
+  font-size: 20px;
+}
+
+h2 {
+  font-size: 16px;
+}
+
+h3 {
+  font-size: 14px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.connection {
+  margin: 14px 16px;
+}
+
+.layout-main {
+  margin: 14px 16px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 1px 0 rgba(15, 23, 32, 0.04);
+}
+
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+input,
+select,
+button,
+textarea {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+}
+
+button {
+  background: #eafaf6;
+  border-color: #bde5dd;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+  flex-wrap: wrap;
+}
+
+.output {
+  margin: 0;
+  max-height: 240px;
+  overflow: auto;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  background: #f8fbfd;
+  white-space: pre-wrap;
+}
+
+.chat-messages {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f8fbfd;
+  min-height: 180px;
+  max-height: 260px;
+  overflow: auto;
+  padding: 10px;
+}
+
+.chat-message {
+  margin: 0 0 10px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  background: #fff;
+}
+
+.chat-message.user {
+  border-color: #a7e3d7;
+}
+
+.chat-message.assistant {
+  border-color: #cfe0f1;
+}
+
+.chat-role {
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.chat-body {
+  margin-top: 4px;
+  white-space: pre-wrap;
+}
+
+.agent-frame {
+  width: 100%;
+  height: 420px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.grid-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.grid-table th,
+.grid-table td {
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.approval-queue {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.approval-item {
+  border: 1px solid #f4c7c3;
+  background: #fff6f5;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.approval-item pre {
+  max-height: 120px;
+  overflow: auto;
+  background: #fff;
+  border: 1px dashed #ecc7c3;
+  border-radius: 8px;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+
+.graph-nodes {
+  max-height: 160px;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.node-btn {
+  width: 100%;
+  text-align: left;
+}
+
+.node-btn.selected {
+  border-color: var(--accent);
+  background: #dff7f1;
+}
+
+.downloads-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.download-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  background: #fbfcfd;
+}
+
+.download-item a {
+  color: #0b5eb3;
+  text-decoration: none;
+}
+
+.download-item a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1200px) {
+  .layout-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 980px) {
+  .grid4 {
+    grid-template-columns: 1fr;
+  }
+}
+

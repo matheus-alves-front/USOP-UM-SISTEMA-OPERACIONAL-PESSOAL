@@ -1,0 +1,4 @@
+JARVIS Personal OS uses a memory-first architecture.
+Core memory stays short and stable.
+Structured memory is persisted in Postgres.
+Knowledge documents are stored in Qdrant.

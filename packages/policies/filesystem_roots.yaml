@@ -1,0 +1,4 @@
+version: 1
+allowed_roots:
+  - /home/matheus/Dev/AI/USOP-UM-SISTEMA-OPERACIONAL-PESSOAL
+  - /tmp

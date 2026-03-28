@@ -1,0 +1,17 @@
+{
+  "id": "device_fabric.job_submit.v1",
+  "endpoint": "POST /device-fabric/jobs/submit",
+  "request_required_fields": [
+    "job_id",
+    "target_executor",
+    "target_device_id",
+    "steps_json",
+    "payload_json"
+  ],
+  "response_required_fields": [
+    "ok",
+    "operation",
+    "job_id",
+    "status"
+  ]
+}

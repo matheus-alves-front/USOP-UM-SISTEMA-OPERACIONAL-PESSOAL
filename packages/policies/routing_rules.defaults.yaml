@@ -1,0 +1,8 @@
+version: 1
+rules:
+  - name: browser_on_desktop
+    when: capability == "desktop.browser.open_url"
+    executor: desktop
+  - name: calls_on_mobile
+    when: capability == "mobile.call.start"
+    executor: mobile

@@ -1,0 +1,24 @@
+{
+  "id": "ui.memory_graph.v1",
+  "endpoint": "GET /ui/memory-graph",
+  "required_top_level": [
+    "ok",
+    "count_nodes",
+    "count_edges",
+    "nodes",
+    "edges"
+  ],
+  "node_fields": [
+    "id",
+    "kind",
+    "layer",
+    "type",
+    "status",
+    "label"
+  ],
+  "edge_fields": [
+    "source",
+    "target",
+    "relation_type"
+  ]
+}

@@ -1,0 +1,11 @@
+version: 1
+rules:
+  - match: "*delete*"
+    risk_level: high
+    required_gate: confirm
+  - match: "*rm *"
+    risk_level: high
+    required_gate: confirm
+  - match: "*"
+    risk_level: low
+    required_gate: none

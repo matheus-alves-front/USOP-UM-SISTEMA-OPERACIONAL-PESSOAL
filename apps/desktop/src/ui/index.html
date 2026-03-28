@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JARVIS Desktop Cockpit</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>JARVIS Desktop Cockpit</h1>
+      <div class="muted">Phase 8</div>
+    </header>
+
+    <section class="connection card">
+      <h2>Connection</h2>
+      <div class="grid4">
+        <label>Base URL <input id="baseUrl" value="http://localhost:8000" /></label>
+        <label>Security Key <input id="securityKey" placeholder="OS_SECURITY_KEY" /></label>
+        <label>User ID <input id="userId" value="matheus" /></label>
+        <label>Agent UI Path <input id="agentUiPath" value="/" /></label>
+      </div>
+      <div class="actions">
+        <button id="saveConfig">Save Config</button>
+        <button id="loadAgentUi">Load Agent UI</button>
+        <button id="healthBtn">Health Desktop Executor</button>
+      </div>
+      <pre id="healthOut" class="output"></pre>
+    </section>
+
+    <main class="layout-main">
+      <section class="card">
+        <h2>Chat + Agent UI</h2>
+        <div class="actions">
+          <input id="sessionId" value="t8-desktop-session" />
+          <input id="chatInput" placeholder="Digite sua mensagem..." />
+          <button id="sendMessageBtn">Send</button>
+          <button id="clearChatBtn">Clear</button>
+        </div>
+        <div id="chatMessages" class="chat-messages"></div>
+        <iframe id="agentUiFrame" class="agent-frame" title="Agent UI"></iframe>
+      </section>
+
+      <section class="stack">
+        <section class="card">
+          <h2>Session Console</h2>
+          <div class="actions">
+            <button id="loadSessionConsole">Load</button>
+            <button id="exportSessionJson">Export JSON</button>
+            <button id="exportSessionMd">Export MD</button>
+          </div>
+          <table class="grid-table">
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Tool</th>
+                <th>Executor</th>
+                <th>Status</th>
+                <th>Mode</th>
+                <th>Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="timelineTable"></tbody>
+          </table>
+          <h3>Pending Approvals</h3>
+          <div class="actions">
+            <input id="approvalDecisionReason" placeholder="Reason (optional)" />
+          </div>
+          <div id="approvalQueue" class="approval-queue"></div>
+          <pre id="sessionConsoleRaw" class="output"></pre>
+        </section>
+
+        <section class="card">
+          <h2>Devices</h2>
+          <div class="actions">
+            <button id="loadDevices">Refresh Devices</button>
+          </div>
+          <table class="grid-table">
+            <thead>
+              <tr>
+                <th>Device</th>
+                <th>Type</th>
+                <th>State</th>
+                <th>Last seen</th>
+                <th>Capabilities</th>
+              </tr>
+            </thead>
+            <tbody id="devicesTable"></tbody>
+          </table>
+          <pre id="devicesOut" class="output"></pre>
+        </section>
+
+        <section class="card">
+          <h2>Rules / Policies</h2>
+          <div class="actions">
+            <button id="loadPolicies">Load Policies</button>
+            <button id="loadRoutingRules">Load Routing Rules</button>
+          </div>
+          <div class="grid4">
+            <label>Rule ID <input id="rrRuleId" value="rule.desktop.browser.default" /></label>
+            <label>Pattern <input id="rrPattern" value="desktop.browser.*" /></label>
+            <label>Preferred <input id="rrPreferred" value="desktop" /></label>
+            <label>Fallback <input id="rrFallback" value="pending" /></label>
+            <label>Risk Max <input id="rrRiskMax" value="critical" /></label>
+            <label>Priority <input id="rrPriority" value="100" /></label>
+            <label>Require Online
+              <select id="rrRequireOnline">
+                <option value="true">true</option>
+                <option value="false">false</option>
+              </select>
+            </label>
+            <label>Enabled
+              <select id="rrEnabled">
+                <option value="true">true</option>
+                <option value="false">false</option>
+              </select>
+            </label>
+          </div>
+          <div class="actions">
+            <button id="saveRoutingRule">Save/Update Rule</button>
+            <button id="disableRoutingRule">Disable Rule</button>
+          </div>
+          <table class="grid-table">
+            <thead>
+              <tr>
+                <th>Rule</th>
+                <th>Pattern</th>
+                <th>Preferred</th>
+                <th>Fallback</th>
+                <th>Priority</th>
+                <th>Enabled</th>
+              </tr>
+            </thead>
+            <tbody id="routingRulesTable"></tbody>
+          </table>
+          <pre id="rulesOut" class="output"></pre>
+        </section>
+
+        <section class="card">
+          <h2>Memory Graph</h2>
+          <div class="actions">
+            <input id="capabilityId" value="desktop.fs.patch" />
+            <button id="loadMemoryGraph">Load Graph</button>
+          </div>
+          <div id="graphNodes" class="graph-nodes"></div>
+          <pre id="memoryGraphOut" class="output"></pre>
+        </section>
+
+        <section class="card">
+          <h2>Approval Preview</h2>
+          <div class="grid4">
+            <label>Action Type <input id="apActionType" value="fs_delete" /></label>
+            <label>Message <input id="apMessage" value="apagar arquivo importante" /></label>
+            <label>Listening <input id="apListening" value="desktop" /></label>
+            <label>Command (shell) <input id="apCommand" value="" /></label>
+          </div>
+          <div class="actions">
+            <button id="approvalPreviewBtn">Preview</button>
+          </div>
+          <pre id="approvalOut" class="output"></pre>
+        </section>
+
+        <section class="card">
+          <h2>Desktop Execution Mode</h2>
+          <div class="grid4">
+            <label>Scope <input id="execScope" value="desktop" /></label>
+            <label>Mode
+              <select id="execMode">
+                <option value="auto">auto</option>
+                <option value="interactive">interactive</option>
+                <option value="background">background</option>
+              </select>
+            </label>
+          </div>
+          <div class="actions">
+            <button id="execModeGetBtn">Get Mode</button>
+            <button id="execModeSetBtn">Set Mode</button>
+          </div>
+          <pre id="execModeOut" class="output"></pre>
+        </section>
+
+        <section class="card">
+          <h2>Master Mode + Listening</h2>
+          <div class="grid4">
+            <label>Scope <input id="mmScope" value="desktop" /></label>
+            <label>PIN <input id="mmPin" value="1234" /></label>
+            <label>TTL (s) <input id="mmTtl" value="900" /></label>
+            <label>Listening
+              <select id="listeningDevice">
+                <option value="desktop">desktop</option>
+                <option value="mobile">mobile</option>
+              </select>
+            </label>
+          </div>
+          <div class="actions">
+            <button id="masterStatusBtn">Master Status</button>
+            <button id="masterActivateBtn">Master Activate</button>
+            <button id="masterDeactivateBtn">Master Deactivate</button>
+            <button id="listeningGetBtn">Listening Get</button>
+            <button id="listeningSetBtn">Listening Set</button>
+          </div>
+          <pre id="masterOut" class="output"></pre>
+          <pre id="listeningOut" class="output"></pre>
+        </section>
+
+        <section class="card">
+          <h2>Downloads / Artifacts</h2>
+          <div class="actions">
+            <button id="loadDownloads">Load Downloads</button>
+          </div>
+          <div id="downloadsList" class="downloads-list"></div>
+        </section>
+
+        <section class="card">
+          <h2>Voice Debug</h2>
+          <div class="grid4">
+            <label>Voice Session ID <input id="voiceSessionId" placeholder="(usa Session ID se vazio)" /></label>
+            <label>TTS Text <input id="voiceTtsText" value="Resposta longa de exemplo para chunking incremental de TTS." /></label>
+            <label>Wakeword Threshold <input id="voiceWakewordThreshold" value="0.55" /></label>
+            <label>Wakeword Chunk Size <input id="voiceWakewordChunkSize" value="1024" /></label>
+          </div>
+          <div class="actions">
+            <button id="voiceLoadDebugBtn">Load Voice Debug</button>
+            <button id="voiceWakewordBtn">Calibrate Wakeword</button>
+            <button id="voiceVadBtn">Evaluate VAD</button>
+            <button id="voiceTtsBtn">TTS Incremental</button>
+            <button id="voiceCancelBtn">Voice Cancel</button>
+          </div>
+          <pre id="voiceOut" class="output"></pre>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

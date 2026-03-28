@@ -1,0 +1,17 @@
+{
+  "id": "ui.approval_decision.v1",
+  "endpoint": "POST /ui/approvals/{approval_id}/decision",
+  "required_top_level": [
+    "ok",
+    "approval_id",
+    "decision",
+    "status"
+  ],
+  "optional_top_level": [
+    "tool_name",
+    "response_message",
+    "execution_result",
+    "resume",
+    "record"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ui.pending_approvals.v1",
+  "endpoint": "GET /ui/approvals/pending",
+  "required_top_level": [
+    "ok",
+    "count",
+    "items"
+  ],
+  "item_fields": [
+    "approval_id",
+    "session_id",
+    "step_id",
+    "tool_name",
+    "details",
+    "preview"
+  ]
+}

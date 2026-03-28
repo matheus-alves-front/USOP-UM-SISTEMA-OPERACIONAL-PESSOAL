@@ -1,0 +1,7 @@
+version: 1
+allowlist:
+  - pwd
+  - ls
+  - cat
+  - rg
+  - find

@@ -1,0 +1,27 @@
+{
+  "id": "ui.session_console.v1",
+  "endpoint": "GET /ui/session-console/{session_id}",
+  "required_top_level": [
+    "ok",
+    "session_id",
+    "timeline",
+    "jobs",
+    "pending_approvals",
+    "summary"
+  ],
+  "summary_fields": [
+    "timeline_steps",
+    "jobs_count",
+    "awaiting_confirmation_steps",
+    "evidence_refs_count",
+    "pending_approvals_count"
+  ],
+  "timeline_item_fields": [
+    "step_id",
+    "tool_name",
+    "executor_device",
+    "status",
+    "execution_mode",
+    "evidence_refs"
+  ]
+}

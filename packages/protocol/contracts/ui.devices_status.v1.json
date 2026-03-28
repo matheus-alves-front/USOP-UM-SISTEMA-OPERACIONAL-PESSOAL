@@ -1,0 +1,22 @@
+{
+  "id": "ui.devices_status.v1",
+  "endpoint": "GET /ui/devices/status",
+  "required_top_level": [
+    "ok",
+    "count",
+    "online_count",
+    "offline_count",
+    "items"
+  ],
+  "item_fields": [
+    "device_id",
+    "type",
+    "online_state",
+    "trusted",
+    "executor_endpoint",
+    "executors",
+    "supported_capabilities",
+    "last_seen_at",
+    "updated_at"
+  ]
+}

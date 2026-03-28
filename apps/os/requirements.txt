@@ -1,0 +1,10 @@
+agno[os,ollama,openai,anthropic,google]==2.4.8
+fastapi>=0.116.0,<1.0.0
+uvicorn>=0.35.0,<1.0.0
+psycopg[binary]>=3.2.0,<4.0.0
+sqlalchemy>=2.0.0,<3.0.0
+requests>=2.32.0,<3.0.0
+python-dotenv>=1.1.0,<2.0.0
+PyJWT>=2.9.0,<3.0.0
+qdrant-client>=1.11.0,<2.0.0
+beautifulsoup4>=4.12.0,<5.0.0
